@@ -22,7 +22,10 @@ for(const target of links){
 }
 const pubs=html.split('id="publications"')[1].split('</section>')[0];
 const ai=html.split('id="ai-notes"')[1].split('</section>')[0];
-assert.ok(!pubs.includes('smith-toda.pdf') && ai.includes('smith-toda.pdf'));
+for (const note of ['smith-toda.pdf', 'smith-toda-euler-division.pdf']) {
+  assert.ok(!pubs.includes(note) && ai.includes(note),note);
+}
+assert.ok(ai.includes('https://github.com/openai/math/') && ai.includes('Finite Smith–Toda Complexes at Varying Primes'));
 assert.ok(pubs.includes('adams-classes.pdf') && pubs.includes('2602.20184'));
 assert.ok(!fs.existsSync('dist/layout-test.html'));
 console.log('Checked '+links.length+' references, PDF signatures, duplicate ids and publication categories.');
