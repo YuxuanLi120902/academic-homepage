@@ -4,7 +4,7 @@ Academic homepage for Yuxuan Li, Tsinghua University.
 
 ## Preview
 
-Open `dist/index.html` in a browser. The page, fonts, illustrations, and local PDFs work offline. External links require an internet connection.
+Open `dist/index.html` in a browser. The page, fonts, and local PDFs work offline. External links require an internet connection.
 
 ## Update the site
 
