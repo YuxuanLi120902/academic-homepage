@@ -22,10 +22,13 @@ for(const target of links){
 }
 const pubs=html.split('id="publications"')[1].split('</section>')[0];
 const ai=html.split('id="ai-notes"')[1].split('</section>')[0];
-for (const note of ['smith-toda.pdf', 'smith-toda-euler-division.pdf']) {
+for (const note of ['synthetic-james-periodicity.pdf', 'smith-toda.pdf', 'smith-toda-euler-division.pdf']) {
   assert.ok(!pubs.includes(note) && ai.includes(note),note);
 }
 assert.ok(ai.includes('https://github.com/openai/math/') && ai.includes('Finite Smith–Toda Complexes at Varying Primes'));
-assert.ok(pubs.includes('adams-classes.pdf') && pubs.includes('2602.20184'));
+for (const id of ['2612.18149', '2602.20184']) {
+  assert.ok(pubs.includes(`href="https://arxiv.org/abs/${id}">arXiv:${id}</a>`), id);
+  assert.ok(pubs.includes(`href="https://arxiv.org/pdf/${id}"`), id);
+}
 assert.ok(!fs.existsSync('dist/layout-test.html'));
 console.log('Checked '+links.length+' references, PDF signatures, duplicate ids and publication categories.');
